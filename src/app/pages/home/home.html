@@ -18,6 +18,14 @@
                 <span class="badge text-bg-danger">Complet</span>
               }
             </p>
+            <p class="card-text small mb-0">
+              <strong class="me-1">Organisée par :</strong>
+              @for (o of c.organizers; track o.id; let last = $last) {
+                {{ o.name }}@if (!last) {, }
+              } @empty {
+                <span class="text-muted fst-italic">Aucun organisateur</span>
+              }
+            </p>
           </div>
           <div class="card-footer bg-transparent border-0 pb-3">
             <button class="btn btn-primary w-100" [disabled]="c.available_Places === 0">Réserver</button>
