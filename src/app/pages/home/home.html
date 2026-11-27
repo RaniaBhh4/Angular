@@ -1,0 +1,29 @@
+<div class="container py-4">
+  <h2 class="text-center mb-4">Nos conférences</h2>
+
+  <div class="row g-4">
+    @for (c of conferences; track c.id) {
+      <div class="col-sm-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+          <img [src]="c.picture" class="card-img-top" [alt]="c.title" style="height: 180px; object-fit: cover;">
+          <div class="card-body">
+            <h5 class="card-title">{{ c.title }}</h5>
+            <p class="card-text mb-1"><strong>Date :</strong> {{ c.date }}</p>
+            <p class="card-text mb-1"><strong>Adresse :</strong> {{ c.adress }}</p>
+            <p class="card-text">
+              <strong>Places disponibles :</strong>
+              @if (c.available_Places > 0) {
+                <span class="badge text-bg-success">{{ c.available_Places }}</span>
+              } @else {
+                <span class="badge text-bg-danger">Complet</span>
+              }
+            </p>
+          </div>
+          <div class="card-footer bg-transparent border-0 pb-3">
+            <button class="btn btn-primary w-100" [disabled]="c.available_Places === 0">Réserver</button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
